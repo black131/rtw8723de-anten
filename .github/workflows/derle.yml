@@ -1,0 +1,96 @@
+name: Anten surucusunu derle
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  derle:
+    runs-on: macos-15-intel
+    timeout-minutes: 60
+    steps:
+      - name: AirportRTW 2.3.3 kaynagini al
+        uses: actions/checkout@v4
+        with:
+          repository: souissiak1-maker/AirportRTW
+          ref: eaeab26ffd9b8842ba4c47134f1687d868a0ae47
+          persist-credentials: false
+      - name: MacKernelSDK al
+        uses: actions/checkout@v4
+        with:
+          repository: acidanthera/MacKernelSDK
+          ref: 3f750085caa17ec3a7880f11c11bf4f48cd6a164
+          path: MacKernelSDK
+          persist-credentials: false
+      - name: Anten secimini ekle
+        run: |
+          set -euo pipefail
+          base64 -D <<'YAMA' | gunzip > /tmp/anten.patch
+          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
+          yuY/HzACyx2K31y48Ode5X8oZRofeiAAAA==
+          YAMA
+          echo "821181cb4aa95f9e4dc5f4f7d97bb5c178e98f3380137548d4e53426083d0c9e  /tmp/anten.patch" | shasum -a 256 -c -
+          cat /tmp/anten.patch
+          git apply --verbose /tmp/anten.patch
+      - name: Monterey icin derle
+        env:
+          CONFIGURATION: Release
+        run: |
+          set -euo pipefail
+          bash scripts/build_release_kexts.sh AirportRTW-Monterey > derleme.log 2>&1 || {
+            grep -n "error:" derleme.log | head -40 || true
+            tail -80 derleme.log
+            exit 1
+          }
+      - name: Paketle
+        run: |
+          set -euo pipefail
+          kext=build/releases/Release/Monterey/AirportRTW.kext
+          test -f "$kext/Contents/MacOS/AirportRTW"
+          plutil -lint "$kext/Contents/Info.plist"
+          strings - "$kext/Contents/MacOS/AirportRTW" | grep -c RTWAntSettled
+          mkdir -p paket
+          ditto "$kext" paket/AirportRTW.kext
+          shasum -a 256 paket/AirportRTW.kext/Contents/MacOS/AirportRTW
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AirportRTW-anten
+          path: paket
+          if-no-files-found: error
